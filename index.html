@@ -374,7 +374,7 @@
  <div class="cost-calculator"><div class="cost-calculator-head"><span>간편 계산기</span><small>2026년 수가 기준 · 예상액</small></div><div class="cost-control"><label for="serviceType">서비스 선택</label><select id="serviceType"><option value="care">방문요양</option><option value="nursing">방문간호</option><option value="bathing">방문목욕 (차량 미이용)</option></select></div><div class="cost-control"><label for="serviceTime">1회 이용시간</label><select id="serviceTime"></select></div><div class="cost-control"><label for="benefitRate">본인부담 구분</label><select id="benefitRate"><option value="0.15">일반 15%</option><option value="0.09">감경 9%</option><option value="0.06">감경 6%</option><option value="0">면제 0%</option></select></div><div class="cost-control"><label for="monthlyCount">월 이용 횟수</label><input type="number" id="monthlyCount" min="1" max="31" value="8" inputmode="numeric" /><small>1~31회 · 한도 및 실제 제공 가능 횟수와 무관한 단순 계산</small></div><div class="cost-results"><div><span>1회 급여비용</span><strong id="oneFee">-</strong></div><div><span>1회 예상 본인부담금</span><strong id="oneOwn">-</strong></div><div class="total"><span>월 예상 본인부담금</span><strong id="monthlyOwn">-</strong></div></div><p class="calculator-note">계산 결과는 안내용 추정치입니다. 실제 청구액은 공단 등급·급여한도·감경·가산·운영조건에 따라 달라집니다.</p></div></div>
  <div class="sources section-shell"><h3>제도·수가 확인 출처</h3><div><a target="_blank" rel="noopener" href="https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000285470">장기요양급여 제공기준 및 급여비용 산정방법 등에 관한 고시 ↗</a><a target="_blank" rel="noopener" href="https://www.easylaw.go.kr/CSP/csp1/lifeLawDetail/getLifeLawDetail.do?csmfldClsfSeq=13&csmfldSeq=2038&itrfldNo=3&itritmNo=3&itrrlNo=1">찾기 쉬운 생활법령 · 본인부담 안내 ↗</a></div></div>
 </section>
-<!-- NEWS --><section class="view" id="view-news" aria-labelledby="news-title"><div class="service-banner"><div class="section-shell"><p class="eyebrow">ONGYEOL NEWS</p><h1 id="news-title">온결<em>소식지</em></h1><p>공지사항과 센터 소식을 전합니다.</p></div></div><div class="section-shell news-layout"><h2>온결의 새로운 이야기</h2><div id="news-list" class="news-list"><div class="news-empty">등록된 소식을 확인하고 있습니다.</div></div><details class="news-post-admin"><summary>센터 운영자 · 게시물 등록 방법</summary><p>센터 GitHub 계정으로 로그인한 후 글을 작성해 주세요. 공개 저장소의 Issues가 게시판에 표시됩니다. 개인정보는 게시하지 마세요.</p><a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="https://github.com/kyoung94228/ongyeol-website/issues/new">새 소식 등록하기 ↗</a></details></div></section>
+<!-- NEWS --><section class="view" id="view-news" aria-labelledby="news-title"><div class="service-banner"><div class="section-shell"><p class="eyebrow">ONGYEOL NEWS</p><h1 id="news-title">온결<em>소식지</em></h1><p>공지사항과 센터 소식을 전합니다.</p></div></div><div class="section-shell news-layout"><h2>온결의 새로운 이야기</h2><div id="news-list" class="news-list"><div class="news-empty">등록된 소식을 확인하고 있습니다.</div></div><details class="news-post-admin"><summary>센터 운영자 · 게시물 등록 방법</summary><p>센터 GitHub 계정으로 로그인한 후 글을 작성해 주세요. 센터 계정 및 저장소 협업자가 작성한 열린 Issues가 게시판에 자동으로 표시됩니다. 개인정보는 게시하지 마세요.</p><a class="btn btn-outline" target="_blank" rel="noopener noreferrer" href="https://github.com/kyoung94228/ongyeol-website/issues/new">새 소식 등록하기 ↗</a></details></div></section>
 <!-- GUIDE -->
 <section class="view" id="view-guide" aria-labelledby="guide-title">
   <div class="service-banner"><div class="section-shell"><p class="eyebrow">HOW TO USE</p><h1 id="guide-title">처음부터 차근차근 <em>이용 절차</em></h1><p>장기요양등급이 아직 없어도 신청 흐름부터 확인할 수 있습니다.</p></div><div class="banner-icon">01</div></div>
@@ -446,7 +446,76 @@
   toggle.addEventListener('click',()=>{let on=mobileNav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(on))});
   dropButton.addEventListener('click',()=>{let on=drop.classList.toggle('open');dropButton.setAttribute('aria-expanded',String(on))});
   document.addEventListener('click',(e)=>{if(!drop.contains(e.target)){drop.classList.remove('open');dropButton.setAttribute('aria-expanded','false')}});
-  const newsList=document.getElementById('news-list');if(newsList){fetch('https://api.github.com/repos/kyoung94228/ongyeol-website/issues?state=open&per_page=30').then(r=>{if(!r.ok)throw Error('not available');return r.json()}).then(items=>{const issues=items.filter(x=>!x.pull_request);newsList.replaceChildren();if(!issues.length){const d=document.createElement('div');d.className='news-empty';d.textContent='아직 등록된 소식이 없습니다.';newsList.append(d);return}for(const item of issues){const a=document.createElement('a');a.className='news-card';a.href=item.html_url;a.target='_blank';a.rel='noopener noreferrer';const date=document.createElement('small');date.textContent=new Date(item.created_at).toLocaleDateString('ko-KR');const h=document.createElement('h3');h.textContent=item.title;const p=document.createElement('p');p.textContent=(item.body||'').slice(0,220);a.append(date,h,p);newsList.append(a)}}).catch(()=>{newsList.textContent='소식을 불러오지 못했습니다. 다시 확인해 주세요.'})}
+  // Newsletter: refresh on entry, keep previously loaded cards on transient errors.
+  const newsList=document.getElementById('news-list');
+  const issuesUrl='https://api.github.com/repos/kyoung94228/ongyeol-website/issues?state=open&per_page=30&sort=created&direction=desc';
+  const newsRepo='https://github.com/kyoung94228/ongyeol-website/issues';
+  let newsPending=false, newsLastAttempt=0, newsLoaded=false;
+  function newsStatus(message, allowRetry=false){
+    const d=document.createElement('div');d.className='news-empty';d.textContent=message;
+    if(allowRetry){
+      const retry=document.createElement('button');retry.type='button';retry.className='btn btn-outline';retry.textContent='다시 불러오기';retry.addEventListener('click',()=>loadNews(true));
+      const link=document.createElement('a');link.className='btn btn-outline';link.href=newsRepo;link.target='_blank';link.rel='noopener noreferrer';link.textContent='GitHub 소식 확인 ↗';
+      d.append(document.createElement('br'),retry,link);
+    }
+    return d;
+  }
+  function newsExcerpt(body,title){
+    // Parse into an inert template. Only text is inserted into the live page.
+    const template=document.createElement('template');
+    template.innerHTML=String(body||'');
+    template.content.querySelectorAll('script,style,iframe,object,embed,template,noscript').forEach(el=>el.remove());
+    template.content.querySelectorAll('h1,h2,h3,h4,p,li,br,div,td,tr').forEach(el=>el.append(document.createTextNode(' ')));
+    let value=(template.content.textContent||'').replace(/!\[[^\]]*\]\([^)]+\)/g,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/(^|\n)\s*#{1,6}\s+/g,'$1').replace(/\*\*|__/g,'').replace(/\s+/g,' ').trim();
+    if(value.startsWith(title))value=value.slice(title.length).trim();
+    return value.length>220?value.slice(0,220)+'…':value;
+  }
+  async function requestNews(){
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),12000);
+    try{
+      const response=await fetch(issuesUrl,{cache:'no-store',signal:controller.signal,headers:{Accept:'application/vnd.github+json'}});
+      if(!response.ok){const error=new Error('GitHub HTTP '+response.status);error.status=response.status;throw error;}
+      const items=await response.json();
+      if(!Array.isArray(items))throw new Error('Invalid issue response');
+      return items;
+    }finally{clearTimeout(timer);}
+  }
+  async function loadNews(force=false){
+    if(!newsList||newsPending||(!force&&Date.now()-newsLastAttempt<15000))return;
+    newsPending=true;newsLastAttempt=Date.now();newsList.setAttribute('aria-busy','true');
+    if(!newsLoaded)newsList.replaceChildren(newsStatus('등록된 소식을 확인하고 있습니다.'));
+    try{
+      let items;
+      try{items=await requestNews();}catch(error){
+        if(error.status&&error.status<500)throw error;
+        await new Promise(resolve=>setTimeout(resolve,800));
+        items=await requestNews();
+      }
+      const issues=items.filter(x=>!x.pull_request&&['OWNER','MEMBER','COLLABORATOR'].includes(x.author_association)&&Number.isInteger(x.number));
+      const fragment=document.createDocumentFragment();
+      if(!issues.length)fragment.append(newsStatus('아직 등록된 소식이 없습니다.'));
+      for(const item of issues){
+        const a=document.createElement('a');a.className='news-card';a.href=newsRepo+'/'+item.number;a.target='_blank';a.rel='noopener noreferrer';
+        const date=document.createElement('small');date.textContent=new Date(item.created_at).toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'});
+        const h=document.createElement('h3');h.textContent=item.title;
+        const p=document.createElement('p');p.textContent=newsExcerpt(item.body,item.title);
+        a.append(date,h,p);fragment.append(a);
+      }
+      newsList.replaceChildren(fragment);newsLoaded=true;
+    }catch(error){
+      console.warn('온결소식지 불러오기 실패',error);
+      if(!newsLoaded)newsList.replaceChildren(newsStatus('소식을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.',true));
+    }finally{newsPending=false;newsList.setAttribute('aria-busy','false');}
+  }
+  function refreshVisibleNews(){
+    if(location.hash==='#news'&&!document.hidden)loadNews();
+  }
+  window.addEventListener('hashchange',refreshVisibleNews);
+  window.addEventListener('focus',refreshVisibleNews);
+  document.addEventListener('visibilitychange',refreshVisibleNews);
+  setInterval(refreshVisibleNews,120000);
+  refreshVisibleNews();
 
   const consultationDialog=document.getElementById('consultationDialog');
   const openConsultation=document.getElementById('openConsultation');
